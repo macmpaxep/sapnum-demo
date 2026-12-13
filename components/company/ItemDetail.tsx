@@ -1,5 +1,6 @@
 "use client";
 
+import ItemPlaceholder from "@/components/catalog/ItemPlaceholder";
 import { useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -298,6 +299,8 @@ export default function ItemDetail({ item, canManage }: { item: CatalogItem; can
                 </div>
               )}
             </>
+          ) : !editing ? (
+            <ItemPlaceholder category={item.category} size="large" />
           ) : (
             editing && (
               <button

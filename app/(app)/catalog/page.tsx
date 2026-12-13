@@ -1,4 +1,5 @@
 import Link from "next/link";
+import ItemPlaceholder from "@/components/catalog/ItemPlaceholder";
 import AiPanel from "@/components/demo/AiPanel";
 import SearchBox from "@/components/people/SearchBox";
 import { listCatalog, formatCatalogPrice } from "@/lib/catalog";
@@ -105,7 +106,7 @@ export default async function CatalogPage({
                   className="h-full w-full object-cover transition-transform group-hover:scale-105"
                 />
               ) : (
-                <div className="h-full w-full" />
+                <ItemPlaceholder category={item.category} />
               )}
             </div>
             <div className="space-y-0.5 p-2.5">

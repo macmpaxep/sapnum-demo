@@ -1,5 +1,6 @@
 "use client";
 
+import ItemPlaceholder from "@/components/catalog/ItemPlaceholder";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
@@ -577,7 +578,9 @@ export default function CatalogManager({
                       // eslint-disable-next-line @next/next/no-img-element
                       <img src={item.imageUrl} alt="" className="aspect-square w-full rounded-lg border border-neutral-200 dark:border-line object-cover" />
                     ) : (
-                      <div className="aspect-square rounded-lg border border-neutral-200 dark:border-line bg-neutral-50 dark:bg-panel" />
+                      <div className="aspect-square overflow-hidden rounded-lg border border-neutral-200 dark:border-line">
+                        <ItemPlaceholder category={item.category} />
+                      </div>
                     )}
                     <div className="mt-2 text-xs font-medium text-neutral-900 dark:text-paper">{item.name}</div>
                     {(item.priceOnRequest || item.priceText) && (
