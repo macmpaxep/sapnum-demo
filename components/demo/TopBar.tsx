@@ -16,8 +16,9 @@ import { createSupabaseBrowserClient } from "@/lib/supabase/client";
 const baseTabs = [
   { label: "Лента", href: "/feed" },
   { label: "Каталог", href: "/catalog" },
-  { label: "Люди", href: "/people" },
+  // «Люди» временно скрыта из навигации (страница /people остаётся доступной по ссылке).
   { label: "Компании", href: "/companies" },
+  { label: "Академия", href: "/academy" },
 ];
 
 export default function TopBar() {
@@ -171,8 +172,8 @@ export default function TopBar() {
           {/* Лента/Каталог/Сообщения уже есть в нижней панели — здесь только то,
               для чего там не нашлось места. */}
           {[
-            { label: "Люди", href: "/people" },
             { label: "Компании", href: "/companies" },
+            { label: "Академия", href: "/academy" },
           ].map((tab) => {
             const active = pathname === tab.href;
             return (
