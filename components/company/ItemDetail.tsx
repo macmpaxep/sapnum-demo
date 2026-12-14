@@ -625,9 +625,23 @@ export default function ItemDetail({ item, canManage }: { item: CatalogItem; can
               (item.specs.length > 0 ? (
                 <div className="grid grid-cols-2 gap-px overflow-hidden rounded-lg border border-neutral-200 dark:border-line bg-neutral-200 dark:bg-line">
                   {item.specs.map((s, idx) => (
-                    <div key={idx} className="bg-white dark:bg-panel p-3">
+                    <div key={idx} className="min-w-0 bg-white dark:bg-panel p-3">
                       <div className="text-[11px] uppercase tracking-wide text-neutral-400 dark:text-neutral-500">{s.label}</div>
-                      <div className="mt-0.5 text-sm font-medium text-neutral-900 dark:text-paper">{s.value}</div>
+                      <div className="mt-0.5 break-words text-sm font-medium text-neutral-900 dark:text-paper">
+                        {/^https?:\/\/\S+$/.test(s.value) ? (
+                          <a
+                            href={s.value}
+                            target="_blank"
+                            rel="noopener noreferrer nofollow"
+                            title={s.value}
+                            className="block truncate underline decoration-neutral-300 underline-offset-2 hover:decoration-current"
+                          >
+                            {s.value.replace(/^https?:\/\/(www\.)?/, "").split("/")[0]} ↗
+                          </a>
+                        ) : (
+                          s.value
+                        )}
+                      </div>
                     </div>
                   ))}
                 </div>
