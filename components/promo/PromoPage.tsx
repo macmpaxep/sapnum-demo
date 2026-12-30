@@ -240,7 +240,7 @@ export default function PromoPage({ lang }: { lang: Lang }) {
           <p className="mt-4 max-w-2xl text-base leading-relaxed text-paper/75">
             {t.about}
           </p>
-          <a href="/catalog" target="_blank" className="mt-4 inline-block text-sm text-gain underline underline-offset-4">{t.openCatalog}</a>
+          <a href="/catalog" className="mt-4 inline-block text-sm text-gain underline underline-offset-4">{t.openCatalog}</a>
           <ol className="mt-10 grid gap-8 md:grid-cols-3">
             {t.steps.map((s, i) => (
               <li key={s.title}>

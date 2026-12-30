@@ -3,6 +3,7 @@ import "@fontsource-variable/unbounded/wght.css";
 import "@fontsource-variable/jetbrains-mono/wght.css";
 import "@fontsource-variable/inter/wght.css";
 import PwaRegister from "@/components/PwaRegister";
+import VisitorHelp from "@/components/VisitorHelp";
 import "./globals.css";
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://example.com";
@@ -82,6 +83,7 @@ export default function RootLayout({
         />
       </head>
       <body className="font-body antialiased">
+        <VisitorHelp />
         {children}
         <PwaRegister />
         <script
