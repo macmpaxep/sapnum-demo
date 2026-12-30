@@ -3,7 +3,10 @@ import Image from "next/image";
 import LangSwitch from "@/components/LangSwitch";
 import LeadForm from "@/components/promo/LeadForm";
 import OrderLink, { OrderButton } from "@/components/promo/OrderLink";
+import PopupLink from "@/components/promo/PopupLink";
+import ContestRules from "@/components/promo/ContestRules";
 import PromoPixel from "@/components/promo/PromoPixel";
+import { getLesson } from "@/lib/academy";
 import { languages, promoPath, type Lang } from "@/lib/lang";
 import { OFFER_PRICE } from "@/lib/offer";
 
@@ -71,6 +74,7 @@ const content = {
       "Instagram и Meta не организуют конкурс.",
     ],
     rules: "Правила конкурса",
+    rulesTitle: "Правила конкурса «Проекты SAPNUM»",
     rulesUrl: "https://ozgerim.com/promo/rules",
     aibarName: "Айбар Абилов",
     aibarRole: "Герой и автор книг, которые вы получите в подарок",
@@ -144,6 +148,7 @@ const content = {
       "Instagram мен Meta байқауды ұйымдастырмайды.",
     ],
     rules: "Байқау ережелері",
+    rulesTitle: "«SAPNUM жобалары» байқауының ережелері",
     rulesUrl: "https://ozgerim.com/kz/promo/rules",
     aibarName: "Айбар Әбілов",
     aibarRole: "Сыйға берілетін кітаптардың кейіпкері және авторы",
@@ -172,6 +177,27 @@ const btn = "block rounded-lg bg-gain px-6 py-4 text-center text-base font-semib
 const h2 = "font-display text-2xl font-bold leading-tight md:text-3xl";
 const wrap = "mx-auto max-w-content px-6 py-14 md:py-20";
 const muted = "text-sm leading-relaxed text-paper/75";
+
+const lesson = getLesson("unit-ekonomika")!;
+
+function LessonText() {
+  return (
+    <div lang="ru" className="space-y-6">
+      <p className={muted}>{lesson.summary} · {lesson.minutes} мин</p>
+      {lesson.blocks.map((b) => (
+        <section key={b.heading}>
+          <h3 className="font-semibold">{b.heading}</h3>
+          {b.text?.map((x) => <p key={x} className={`mt-1.5 ${muted}`}>{x}</p>)}
+          {b.list ? (
+            <ul className={`mt-1.5 list-disc space-y-1.5 pl-5 ${muted}`}>
+              {b.list.map((x) => <li key={x}>{x}</li>)}
+            </ul>
+          ) : null}
+        </section>
+      ))}
+    </div>
+  );
+}
 
 export default function PromoPage({ lang }: { lang: Lang }) {
   const t = content[lang];
@@ -244,7 +270,9 @@ export default function PromoPage({ lang }: { lang: Lang }) {
           <figure>
             <Image src="/promo/lesson.jpg" alt={t.lessonAlt} width={780} height={1328} className="mx-auto w-full max-w-[300px] rounded-lg border border-line" />
             <figcaption className="mt-3 text-center text-sm">
-              <a href="/academy/unit-ekonomika" target="_blank" className="text-gain underline underline-offset-4">{t.lessonLink}</a>
+              <PopupLink lang={lang} href={`/academy/${lesson.slug}`} title={lesson.title} label={t.lessonLink} className="text-gain underline underline-offset-4">
+                <LessonText />
+              </PopupLink>
             </figcaption>
           </figure>
         </div>
@@ -324,7 +352,9 @@ export default function PromoPage({ lang }: { lang: Lang }) {
                 <li key={x}>{x}</li>
               ))}
             </ul>
-            <a href={t.rulesUrl} target="_blank" rel="noopener" className="mt-6 inline-block text-sm text-gain underline underline-offset-4">{t.rules}</a>
+            <PopupLink lang={lang} href={t.rulesUrl} title={t.rulesTitle} label={t.rules} className="mt-6 inline-block text-sm text-gain underline underline-offset-4">
+              <ContestRules lang={lang} href={t.rulesUrl} />
+            </PopupLink>
           </div>
           <aside id="aibar" aria-label={t.aibarName}>
             <Image src="/promo/aibar-portrait.jpg" alt={t.aibarName} width={748} height={935} className="w-full rounded-lg" />
