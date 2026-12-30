@@ -12,6 +12,8 @@ const content = {
   ru: {
     bar: `Год на SAPNUM за ${OFFER_PRICE}`,
     back: "Вернуться на страницу конкурса",
+    booksBar: "Комплект из трёх книг",
+    booksBack: "Вернуться на страницу книг",
     help: "Написать в поддержку в WhatsApp",
     title: "Есть вопрос? Напишите нам",
     tip: "И напомним про конкурс «Проекты SAPNUM»: купившие размещение могут подать проект на грант до 15 млн ₸.",
@@ -23,6 +25,8 @@ const content = {
   kk: {
     bar: `SAPNUM-да бір жыл: ${OFFER_PRICE}`,
     back: "Байқау парақшасына оралу",
+    booksBar: "Үш кітап топтамасы",
+    booksBack: "Кітаптар парақшасына оралу",
     help: "WhatsApp арқылы қолдау қызметіне жазу",
     title: "Сұрағыңыз бар ма? Бізге жазыңыз",
     tip: "«SAPNUM жобалары» байқауын да еске саламыз: орналастыруды сатып алғандар 15 млн ₸-ге дейінгі грантқа жоба ұсына алады.",
@@ -33,7 +37,17 @@ const content = {
   },
 };
 
-const FROM = "sn_from_promo"; // язык промо-страницы, с которой человек ушёл гулять по сайту
+const FROM = "sn_from_promo"; // страница, с которой человек ушёл гулять по сайту
+// Со страницы книг (ozgerim.com) приходят по ссылке ?from=bundle или ?from=bundle-kk. На ней нет конкурса, поэтому и здесь о нём не напоминаем.
+const BOOKS_URL = { ru: "https://ozgerim.com/bundle", kk: "https://ozgerim.com/kz/bundle" };
+const SOURCES = {
+  ru: { lang: "ru", books: false },
+  kk: { lang: "kk", books: false },
+  bundle: { lang: "ru", books: true },
+  "bundle-kk": { lang: "kk", books: true },
+} as const;
+type Source = keyof typeof SOURCES;
+const isSource = (v: string | null): v is Source => v !== null && Object.keys(SOURCES).includes(v);
 const TIP = "sn_contest_tip"; // когда напоминание о конкурсе показали в последний раз
 const TIP_DELAY = 20_000;
 const TIP_PAUSE = 7 * 24 * 60 * 60 * 1000;
@@ -56,16 +70,22 @@ export default function VisitorHelp() {
   const path = usePathname();
   const promo = path === promoPath.ru || path === promoPath.kk;
   const landing = promo || path === "/" || path === "/kk";
-  const [from, setFrom] = useState<Lang | null>(null);
+  const [from, setFrom] = useState<Source | null>(null);
   const [tip, setTip] = useState(false);
 
   useEffect(() => {
-    if (promo) save("sessionStorage", FROM, path === promoPath.kk ? "kk" : "ru");
-    const v = read("sessionStorage", FROM);
-    setFrom(v === "kk" || v === "ru" ? v : null);
+    // Метка страницы книг заменяет метку промо и держится до конца визита.
+    const link = new URLSearchParams(window.location.search).get("from");
+    let v = read("sessionStorage", FROM);
+    if (link === "bundle" || link === "bundle-kk") v = link;
+    else if (promo && !v?.startsWith("bundle")) v = path === promoPath.kk ? "kk" : "ru";
+    if (v) save("sessionStorage", FROM, v);
+    setFrom(isSource(v) ? v : null);
   }, [path, promo]);
 
-  const quiet = promo || inside(path, NO_BAR);
+  const source = from ? SOURCES[from] : null;
+  const books = source?.books ?? false;
+  const quiet = promo || books || inside(path, NO_BAR);
   useEffect(() => {
     if (quiet) return setTip(false);
     if (Date.now() > CONTEST_END || Date.now() - Number(read("localStorage", TIP) ?? 0) < TIP_PAUSE) return;
@@ -76,17 +96,17 @@ export default function VisitorHelp() {
     return () => clearTimeout(timer);
   }, [quiet]);
 
-  const lang: Lang = path === "/kk" || path.startsWith("/kk/") ? "kk" : landing ? "ru" : from ?? "ru";
+  const lang: Lang = path === "/kk" || path.startsWith("/kk/") ? "kk" : landing ? "ru" : source?.lang ?? "ru";
   const t = content[lang];
   const contestUrl = `${promoPath[lang]}#grant`;
 
   return (
     <>
-      {from && !landing && !inside(path, NO_BAR) ? (
+      {source && (books || !landing) && !inside(path, NO_BAR) ? (
         <div lang={lang} className="sticky top-0 z-[55] border-b border-line bg-ink text-paper">
           <div className="mx-auto flex h-14 max-w-[1400px] items-center justify-between gap-3 px-4 md:px-6">
-            <span className="text-xs leading-snug text-paper/75 md:text-sm">{t.bar}</span>
-            <a href={contestUrl} className="shrink-0 rounded-lg bg-gain px-3 py-2 text-xs font-semibold text-ink md:px-4 md:text-sm">{t.back}</a>
+            <span className="text-xs leading-snug text-paper/75 md:text-sm">{books ? t.booksBar : t.bar}</span>
+            <a href={books ? BOOKS_URL[source.lang] : contestUrl} className="shrink-0 rounded-lg bg-gain px-3 py-2 text-xs font-semibold text-ink md:px-4 md:text-sm">{books ? t.booksBack : t.back}</a>
           </div>
         </div>
       ) : null}
