@@ -53,3 +53,8 @@
     letter-spacing: -0.01em;
   }
 }
+
+/* В Unbounded нет казахских букв (ә, ғ, қ, ң, ө, ұ, ү), поэтому казахские заголовки набираем Inter. */
+main[lang="kk"] :is(h1, h2).font-display {
+  font-family: var(--font-body);
+}
