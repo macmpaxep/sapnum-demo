@@ -3,7 +3,7 @@
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import WhatsAppIcon from "@/components/WhatsAppIcon";
-import { promoPath, type Lang } from "@/lib/lang";
+import { consultPath, type Lang } from "@/lib/lang";
 import { OFFER_PRICE } from "@/lib/offer";
 
 const wa = (text: string) => `https://wa.me/77753928056?text=${encodeURIComponent(text)}`;
@@ -11,34 +11,34 @@ const wa = (text: string) => `https://wa.me/77753928056?text=${encodeURIComponen
 const content = {
   ru: {
     bar: `Год на SAPNUM за ${OFFER_PRICE}`,
-    back: "Вернуться на страницу конкурса",
+    back: "Вернуться к разбору бизнеса",
     booksBar: "Комплект из трёх книг",
     booksBack: "Вернуться на страницу книг",
     help: "Написать в поддержку в WhatsApp",
     title: "Есть вопрос? Напишите нам",
-    tip: "И напомним про конкурс «Проекты SAPNUM»: купившие размещение могут подать проект на грант до 15 млн ₸.",
+    tip: "И напомним: в год на SAPNUM входит личный разбор вашего бизнеса, 30 минут с основателем холдинга Özgerim.",
     write: "Написать в WhatsApp",
-    contest: "Страница конкурса",
+    review: "О личном разборе",
     close: "Закрыть",
     url: wa("Здравствуйте! Пишу с сайта sapnum.com, у меня вопрос: "),
   },
   kk: {
     bar: `SAPNUM-да бір жыл: ${OFFER_PRICE}`,
-    back: "Байқау парақшасына оралу",
+    back: "Бизнес талдауға оралу",
     booksBar: "Үш кітап топтамасы",
     booksBack: "Кітаптар парақшасына оралу",
     help: "WhatsApp арқылы қолдау қызметіне жазу",
     title: "Сұрағыңыз бар ма? Бізге жазыңыз",
-    tip: "«SAPNUM жобалары» байқауын да еске саламыз: орналастыруды сатып алғандар 15 млн ₸-ге дейінгі грантқа жоба ұсына алады.",
+    tip: "Еске саламыз: SAPNUM-дағы бір жылға бизнесіңізді жеке талдау кіреді, Özgerim холдингінің негізін қалаушымен 30 минут.",
     write: "WhatsApp-қа жазу",
-    contest: "Байқау парақшасы",
+    review: "Жеке талдау туралы",
     close: "Жабу",
     url: wa("Сәлеметсіз бе! sapnum.com сайтынан жазып отырмын, сұрағым бар: "),
   },
 };
 
 const FROM = "sn_from_promo"; // страница, с которой человек ушёл гулять по сайту
-// Со страницы книг (ozgerim.com) приходят по ссылке ?from=bundle или ?from=bundle-kk. На ней нет конкурса, поэтому и здесь о нём не напоминаем.
+// Со страницы книг (ozgerim.com) приходят по ссылке ?from=bundle или ?from=bundle-kk. У неё своё предложение, поэтому о разборе не напоминаем.
 const BOOKS_URL = { ru: "https://ozgerim.com/bundle", kk: "https://ozgerim.com/kz/bundle" };
 const SOURCES = {
   ru: { lang: "ru", books: false },
@@ -48,10 +48,9 @@ const SOURCES = {
 } as const;
 type Source = keyof typeof SOURCES;
 const isSource = (v: string | null): v is Source => v !== null && Object.keys(SOURCES).includes(v);
-const TIP = "sn_contest_tip"; // когда напоминание о конкурсе показали в последний раз
+const TIP = "sn_review_tip"; // когда напоминание о разборе показали в последний раз
 const TIP_DELAY = 20_000;
 const TIP_PAUSE = 7 * 24 * 60 * 60 * 1000;
-const CONTEST_END = Date.parse("2027-05-25T23:59:59+05:00");
 
 const NO_HELP = ["/admin", "/messages"];
 const NO_BAR = [...NO_HELP, "/login", "/onboarding", "/dashboard", "/settings", "/co/new", "/company/new"];
@@ -68,7 +67,7 @@ const save = (store: "localStorage" | "sessionStorage", key: string, value: stri
 // Нажатия здесь в пиксель не отправляем: вопрос в поддержку ещё не покупка.
 export default function VisitorHelp() {
   const path = usePathname();
-  const promo = path === promoPath.ru || path === promoPath.kk;
+  const promo = path === consultPath.ru || path === consultPath.kk;
   const landing = promo || path === "/" || path === "/kk";
   const [from, setFrom] = useState<Source | null>(null);
   const [tip, setTip] = useState(false);
@@ -78,7 +77,7 @@ export default function VisitorHelp() {
     const link = new URLSearchParams(window.location.search).get("from");
     let v = read("sessionStorage", FROM);
     if (link === "bundle" || link === "bundle-kk") v = link;
-    else if (promo && !v?.startsWith("bundle")) v = path === promoPath.kk ? "kk" : "ru";
+    else if (promo && !v?.startsWith("bundle")) v = path === consultPath.kk ? "kk" : "ru";
     if (v) save("sessionStorage", FROM, v);
     setFrom(isSource(v) ? v : null);
   }, [path, promo]);
@@ -88,7 +87,7 @@ export default function VisitorHelp() {
   const quiet = promo || books || inside(path, NO_BAR);
   useEffect(() => {
     if (quiet) return setTip(false);
-    if (Date.now() > CONTEST_END || Date.now() - Number(read("localStorage", TIP) ?? 0) < TIP_PAUSE) return;
+    if (Date.now() - Number(read("localStorage", TIP) ?? 0) < TIP_PAUSE) return;
     const timer = setTimeout(() => {
       save("localStorage", TIP, String(Date.now()));
       setTip(true);
@@ -98,7 +97,7 @@ export default function VisitorHelp() {
 
   const lang: Lang = path === "/kk" || path.startsWith("/kk/") ? "kk" : landing ? "ru" : source?.lang ?? "ru";
   const t = content[lang];
-  const contestUrl = `${promoPath[lang]}#grant`;
+  const reviewUrl = consultPath[lang];
 
   return (
     <>
@@ -106,7 +105,7 @@ export default function VisitorHelp() {
         <div lang={lang} className="sticky top-0 z-[55] border-b border-line bg-ink text-paper">
           <div className="mx-auto flex h-14 max-w-[1400px] items-center justify-between gap-3 px-4 md:px-6">
             <span className="text-xs leading-snug text-paper/75 md:text-sm">{books ? t.booksBar : t.bar}</span>
-            <a href={books ? BOOKS_URL[source.lang] : contestUrl} className="shrink-0 rounded-lg bg-gain px-3 py-2 text-xs font-semibold text-ink md:px-4 md:text-sm">{books ? t.booksBack : t.back}</a>
+            <a href={books ? BOOKS_URL[source.lang] : reviewUrl} className="shrink-0 rounded-lg bg-gain px-3 py-2 text-xs font-semibold text-ink md:px-4 md:text-sm">{books ? t.booksBack : t.back}</a>
           </div>
         </div>
       ) : null}
@@ -119,7 +118,7 @@ export default function VisitorHelp() {
               <p className="mt-2 text-sm leading-relaxed text-paper/75">{t.tip}</p>
               <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm text-gain">
                 <a href={t.url} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">{t.write}</a>
-                <a href={contestUrl} className="underline underline-offset-4">{t.contest}</a>
+                <a href={reviewUrl} className="underline underline-offset-4">{t.review}</a>
               </div>
             </div>
           ) : null}

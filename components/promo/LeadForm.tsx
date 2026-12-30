@@ -8,6 +8,7 @@ const text = {
   ru: {
     title: "Оставьте заявку",
     lead: "Мы сами напишем вам в WhatsApp или позвоним и поможем оформить размещение.",
+    leadReview: "Мы сами напишем вам в WhatsApp или позвоним, поможем с оплатой и договоримся о времени разбора.",
     name: "Как к вам обращаться?",
     phone: "Номер телефона",
     send: "Отправить заявку",
@@ -17,6 +18,7 @@ const text = {
     doneText: "Спасибо! Мы свяжемся с вами по указанному номеру.",
     wa: "Написать в WhatsApp",
     waText: (n: string, p: string) => `Здравствуйте! Хочу оставить заявку на размещение на SAPNUM за 15 000 ₸. Меня зовут ${n}, телефон ${p}`,
+    waReview: (n: string, p: string) => `Здравствуйте! Хочу купить год на SAPNUM с личным разбором бизнеса за 15 000 ₸. Меня зовут ${n}, телефон ${p}`,
     errors: {
       name: "Напишите, как к вам обращаться.",
       phone: "Проверьте номер телефона.",
@@ -27,6 +29,7 @@ const text = {
   kk: {
     title: "Өтінім қалдырыңыз",
     lead: "Сізге WhatsApp-та өзіміз жазамыз немесе қоңырау шаламыз және орналастыруды рәсімдеуге көмектесеміз.",
+    leadReview: "Сізге WhatsApp-та өзіміз жазамыз немесе қоңырау шаламыз, төлеуге көмектесеміз және талдау уақытын келісеміз.",
     name: "Сізге қалай жүгінейік?",
     phone: "Телефон нөмірі",
     send: "Өтінім жіберу",
@@ -36,6 +39,7 @@ const text = {
     doneText: "Рақмет! Көрсетілген нөмір бойынша сізге хабарласамыз.",
     wa: "WhatsApp-қа жазу",
     waText: (n: string, p: string) => `Сәлеметсіз бе! SAPNUM-да 15 000 ₸-лік орналастыруға өтінім қалдырғым келеді. Атым ${n}, телефоным ${p}`,
+    waReview: (n: string, p: string) => `Сәлеметсіз бе! 15 000 ₸-ге SAPNUM-да бір жылды бизнесімді жеке талдаумен бірге сатып алғым келеді. Атым ${n}, телефоным ${p}`,
     errors: {
       name: "Сізге қалай жүгінетінімізді жазыңыз.",
       phone: "Телефон нөмірін тексеріңіз.",
@@ -49,7 +53,7 @@ type ErrorCode = keyof (typeof text)["ru"]["errors"];
 // Заявку принимает ozgerim.com и пересылает владельцу в Telegram. Здесь она не хранится.
 const LEAD_API = "https://ozgerim.com/api/lead";
 
-export default function LeadForm({ lang, place }: { lang: Lang; place: "top" | "bottom" }) {
+export default function LeadForm({ lang, review, place }: { lang: Lang; review?: boolean; place: "top" | "bottom" }) {
   const t = text[lang];
   const [status, setStatus] = useState<"idle" | "sending" | "done">("idle");
   const [error, setError] = useState<ErrorCode | null>(null);
@@ -76,7 +80,7 @@ export default function LeadForm({ lang, place }: { lang: Lang; place: "top" | "
         setStatus("idle");
         return;
       }
-      if (!website) track("Lead", { content_name: "Заявка на размещение sapnum.com/promo", language: lang, content_category: place });
+      if (!website) track("Lead", { content_name: review ? "Заявка на разбор sapnum.com/consult" : "Заявка на размещение sapnum.com/promo", language: lang, content_category: place });
       setStatus("done");
     } catch {
       setError("send");
@@ -97,7 +101,7 @@ export default function LeadForm({ lang, place }: { lang: Lang; place: "top" | "
   return (
     <form onSubmit={onSubmit} noValidate className="rounded-lg border border-line bg-panel p-6">
       <h3 className="text-lg font-semibold">{t.title}</h3>
-      <p className="mt-2 text-sm leading-relaxed text-paper/75">{t.lead}</p>
+      <p className="mt-2 text-sm leading-relaxed text-paper/75">{review ? t.leadReview : t.lead}</p>
       <label className="mt-5 block text-sm">
         {t.name}
         <input name="name" type="text" autoComplete="given-name" maxLength={80} value={name} onChange={(e) => setName(e.target.value)} aria-invalid={error === "name"} className={input} />
@@ -122,7 +126,7 @@ export default function LeadForm({ lang, place }: { lang: Lang; place: "top" | "
                 className="underline underline-offset-4"
                 target="_blank"
                 rel="noopener noreferrer"
-                href={`https://wa.me/77753928056?text=${encodeURIComponent(t.waText(name.trim(), phone.trim()))}`}
+                href={`https://wa.me/77753928056?text=${encodeURIComponent((review ? t.waReview : t.waText)(name.trim(), phone.trim()))}`}
               >
                 {t.wa}
               </a>
