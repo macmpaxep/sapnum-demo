@@ -1,3 +1,4 @@
+import BuyPlacement from "@/components/BuyPlacement";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -51,6 +52,10 @@ export default async function LessonPage({ params }: Props) {
           Дальше: {next.title} →
         </Link>
       )}
+
+      <div className="mt-8">
+        <BuyPlacement place="lesson" title="Год в академии и страница вашей компании" />
+      </div>
     </article>
   );
 }

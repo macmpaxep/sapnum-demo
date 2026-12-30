@@ -39,3 +39,10 @@ export async function getCurrentUser(): Promise<CurrentUser | null> {
 export function hasRole(user: CurrentUser | null, role: UserRole): boolean {
   return user?.roles.includes(role) ?? false;
 }
+
+// Администраторы хранятся в закрытой таблице, а не в публичных ролях. Функция отвечает только про самого себя.
+export async function isAdmin(): Promise<boolean> {
+  const supabase = await createSupabaseServerClient();
+  const { data } = await supabase.rpc("is_admin");
+  return data === true;
+}

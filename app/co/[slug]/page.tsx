@@ -8,6 +8,7 @@ import CompanyEditor from "@/components/company/CompanyEditor";
 import { contactHref, CONTACT_TYPES } from "@/lib/companyContacts";
 import CatalogManager from "@/components/company/CatalogManager";
 import { getCurrentUser } from "@/lib/auth";
+import BuyPlacement from "@/components/BuyPlacement";
 import { getCompanyBySlug, getCompanyPosts, getCompanyApplications } from "@/lib/companies";
 import { getCompanyCatalog } from "@/lib/catalog";
 
@@ -145,6 +146,8 @@ export default async function CompanyPage({
           ))}
         </div>
       </div>
+
+      {!company.isOwnerOrAdmin && <BuyPlacement place="company" />}
     </div>
   );
 }

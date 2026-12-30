@@ -10,11 +10,12 @@ export default async function SettingsPage() {
   if (!user) redirect("/login");
 
   const supabase = await createSupabaseServerClient();
-  const { data: profile } = await supabase
-    .from("profiles")
-    .select("telegram_username, created_at")
-    .eq("id", user.id)
-    .single();
+  const [{ data: profile }, { data: auth }] = await Promise.all([
+    supabase.from("profiles").select("created_at").eq("id", user.id).single(),
+    supabase.auth.getUser(),
+  ]);
+  // Telegram берём из своей учётной записи: в общей таблице он больше не читается.
+  const telegramUsername = auth.user?.user_metadata?.telegram_username as string | undefined;
 
   return (
     <div className="min-h-screen bg-white text-neutral-900 overflow-x-hidden dark:bg-ink dark:text-neutral-100">
@@ -28,7 +29,7 @@ export default async function SettingsPage() {
         <div className="rounded-lg border border-neutral-200 dark:border-line p-4">
           <div className="text-xs text-neutral-500 dark:text-neutral-400">Способ входа</div>
           <div className="mt-1 text-sm text-neutral-900 dark:text-paper">
-            {profile?.telegram_username ? `Telegram @${profile.telegram_username}` : "Telegram"}
+            {telegramUsername ? `Telegram @${telegramUsername}` : "Telegram"}
           </div>
         </div>
 

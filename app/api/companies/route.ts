@@ -36,7 +36,7 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: "У вас уже есть компания", slug: existing.slug }, { status: 409 });
   }
 
-  let body: { name?: string; industry?: string; description?: string; website?: string };
+  let body: { name?: string; industry?: string; description?: string; website?: string; code?: string };
   try {
     body = await req.json();
   } catch {
@@ -46,6 +46,9 @@ export async function POST(req: Request) {
   const name = body.name?.trim();
   if (!name) return NextResponse.json({ error: "Укажите название компании" }, { status: 400 });
 
+  const code = body.code?.trim();
+  if (!code) return NextResponse.json({ error: "Страница компании открывается после оплаты размещения" }, { status: 402 });
+
   const baseSlug = slugify(name);
   let slug = RESERVED_SLUGS.has(baseSlug) ? `${baseSlug}-${Math.floor(Math.random() * 10000)}` : baseSlug;
   for (let i = 0; i < 20; i++) {
@@ -54,25 +57,27 @@ export async function POST(req: Request) {
     slug = `${baseSlug}-${Math.floor(Math.random() * 10000)}`;
   }
 
-  const { data: company, error } = await supabase
-    .from("companies")
-    .insert({
-      owner_id: user.id,
-      slug,
-      name,
-      industry: body.industry?.trim() || null,
-      description: body.description?.trim() || null,
-      website: body.website?.trim() || null,
-    })
-    .select("id, slug")
-    .single();
+  // Код проверяется и гасится в базе, вместе с созданием компании.
+  const { data: createdSlug, error } = await supabase.rpc("create_paid_company", {
+    p_code: code,
+    p_slug: slug,
+    p_name: name,
+    p_industry: body.industry ?? "",
+    p_description: body.description ?? "",
+    p_website: body.website ?? "",
+  });
 
-  if (error) return NextResponse.json({ error: error.message }, { status: 400 });
+  if (error) {
+    if (error.message.includes("code_invalid")) {
+      return NextResponse.json({ error: "Эта ссылка уже использована или неверна. Напишите нам, и мы пришлём новую." }, { status: 403 });
+    }
+    if (error.message.includes("company_exists")) {
+      return NextResponse.json({ error: "У вас уже есть компания" }, { status: 409 });
+    }
+    return NextResponse.json({ error: "Не удалось создать компанию. Попробуйте ещё раз." }, { status: 400 });
+  }
 
-  await supabase.from("company_members").insert({ company_id: company.id, user_id: user.id, role: "owner" });
-  // Ignore conflict — the user may already have the "business" role.
-  await supabase.from("user_roles").upsert({ user_id: user.id, role: "business" }, { onConflict: "user_id,role" });
-  notifyAdmin(`🏢 Новая компания: ${name} (/co/${company.slug})`);
+  notifyAdmin(`🏢 Новая компания: ${name} (/co/${createdSlug})`);
 
-  return NextResponse.json({ slug: company.slug });
+  return NextResponse.json({ slug: createdSlug });
 }

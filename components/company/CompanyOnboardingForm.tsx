@@ -36,7 +36,7 @@ const INDUSTRIES = [
   "Другое",
 ];
 
-export default function CompanyOnboardingForm() {
+export default function CompanyOnboardingForm({ code }: { code: string }) {
   const [name, setName] = useState("");
   const [industry, setIndustry] = useState("");
   const [website, setWebsite] = useState("");
@@ -53,7 +53,7 @@ export default function CompanyOnboardingForm() {
     const res = await fetch("/api/companies", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ name, industry, website, description }),
+      body: JSON.stringify({ name, industry, website, description, code }),
     });
 
     const data = await res.json().catch(() => ({}));

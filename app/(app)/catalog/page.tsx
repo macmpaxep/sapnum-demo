@@ -1,3 +1,4 @@
+import { buyUrl } from "@/lib/offer";
 import Link from "next/link";
 import ItemPlaceholder from "@/components/catalog/ItemPlaceholder";
 import AiPanel from "@/components/demo/AiPanel";
@@ -47,12 +48,12 @@ export default async function CatalogPage({
               + Добавить товар
             </Link>
           ) : (
-            <Link
-              href="/co/new"
+            <a
+              href={buyUrl("catalog")}
               className="shrink-0 rounded-lg border border-dashed border-neutral-300 dark:border-line px-3 py-1.5 text-xs text-neutral-600 dark:text-neutral-400 hover:border-neutral-400 dark:hover:border-mute hover:text-neutral-900 dark:hover:text-paper"
             >
-              Создать страницу компании →
-            </Link>
+              Разместить свою компанию
+            </a>
           )}
         </div>
 

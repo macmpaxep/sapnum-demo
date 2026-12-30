@@ -47,10 +47,10 @@ export default async function DashboardPage() {
         {!company && (
           <div className="rounded-lg border border-dashed border-neutral-300 dark:border-line p-6 text-center">
             <p className="text-sm text-neutral-500 dark:text-neutral-400">
-              Чтобы видеть аналитику, сначала создайте страницу компании.
+              Чтобы видеть аналитику, сначала разместите свою компанию.
             </p>
             <Link href="/co/new" className="mt-3 inline-block rounded-lg border border-neutral-900 dark:border-paper bg-neutral-900 dark:bg-paper px-4 py-2 text-sm text-white dark:text-ink">
-              Создать страницу компании
+              Разместить компанию
             </Link>
           </div>
         )}
