@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import LangSwitch from "@/components/LangSwitch";
 import LeadForm from "@/components/promo/LeadForm";
-import OrderLink from "@/components/promo/OrderLink";
+import OrderLink, { OrderButton } from "@/components/promo/OrderLink";
 import PromoPixel from "@/components/promo/PromoPixel";
 import { languages, promoPath, type Lang } from "@/lib/lang";
 import { OFFER_PRICE } from "@/lib/offer";
@@ -166,7 +166,7 @@ export function promoMetadata(lang: Lang): Metadata {
   };
 }
 
-const btn = "block rounded-lg bg-gain px-6 py-4 text-center text-base font-semibold text-ink transition-opacity hover:opacity-90 sm:inline-block";
+const btn = "block rounded-lg bg-gain px-6 py-4 text-center text-base font-semibold text-ink transition-opacity hover:opacity-90";
 const h2 = "font-display text-2xl font-bold leading-tight md:text-3xl";
 const wrap = "mx-auto max-w-content px-6 py-14 md:py-20";
 const muted = "text-sm leading-relaxed text-paper/75";
@@ -174,7 +174,7 @@ const muted = "text-sm leading-relaxed text-paper/75";
 export default function PromoPage({ lang }: { lang: Lang }) {
   const t = content[lang];
   return (
-    <main lang={lang} className="min-h-screen overflow-x-clip bg-ink pb-24 text-paper md:pb-0">
+    <main lang={lang} className="min-h-screen overflow-x-clip bg-ink pb-28 text-paper md:pb-0">
       <PromoPixel />
       {/* Без меню: из рекламы не уводим на другие страницы. */}
       <header className="border-b border-line">
@@ -197,9 +197,9 @@ export default function PromoPage({ lang }: { lang: Lang }) {
             <p className="mt-4 max-w-md text-base font-semibold leading-snug">{t.slogan}</p>
             <p className="mt-5 text-4xl font-semibold">{OFFER_PRICE} <span className="text-base font-normal text-paper/75">{t.year}</span></p>
             <p className="mt-1.5 text-sm text-paper/75">{t.installment}</p>
-            <div className="mt-5 flex flex-col gap-4 sm:flex-row sm:items-center">
-              <OrderLink lang={lang} className={btn}>{t.buy}</OrderLink>
-              <a href="#sapnum" className="text-center text-sm underline underline-offset-4">{t.aboutTitle}</a>
+            <div className="mt-5 flex flex-col gap-4 sm:flex-row sm:gap-6">
+              <OrderButton lang={lang} linkClassName={btn}>{t.buy}</OrderButton>
+              <a href="#sapnum" className="text-center text-sm sm:pt-[1.1rem] underline underline-offset-4">{t.aboutTitle}</a>
             </div>
           </div>
           <Image src="/home-catalog.jpg" alt={t.catalogAlt} width={826} height={668} priority className="w-full rounded-lg border border-line" />
@@ -261,7 +261,7 @@ export default function PromoPage({ lang }: { lang: Lang }) {
               </li>
             ))}
           </ol>
-          <OrderLink lang={lang} className={`${btn} mt-10`}>{t.buy}</OrderLink>
+          <OrderButton lang={lang} className="mt-10 sm:w-fit" linkClassName={btn}>{t.buy}</OrderButton>
         </div>
       </section>
 
@@ -289,7 +289,7 @@ export default function PromoPage({ lang }: { lang: Lang }) {
             <h2 className={h2}>{t.howToBuy}</h2>
             <p className="mt-5 text-4xl font-semibold">{OFFER_PRICE} <span className="text-base font-normal text-paper/75">{t.year}</span></p>
             <p className={`mt-3 max-w-md ${muted}`}>{t.afterPay}</p>
-            <OrderLink lang={lang} className={`${btn} mt-6`}>{t.buy}</OrderLink>
+            <OrderButton lang={lang} className="mt-6 sm:w-fit" linkClassName={btn}>{t.buy}</OrderButton>
             <ul className="mt-8 space-y-5">
               {t.pay.map((p) => (
                 <li key={p.title}>
@@ -341,7 +341,7 @@ export default function PromoPage({ lang }: { lang: Lang }) {
           <div>
             <h2 className={h2}>{t.closeTitle}</h2>
             <p className="mt-4 text-base leading-relaxed text-paper/75">{t.closeText}</p>
-            <OrderLink lang={lang} className={`${btn} mt-6`}>{t.buy}</OrderLink>
+            <OrderButton lang={lang} className="mt-6 sm:w-fit" linkClassName={btn}>{t.buy}</OrderButton>
           </div>
           <LeadForm lang={lang} place="bottom" />
         </div>
@@ -354,8 +354,8 @@ export default function PromoPage({ lang }: { lang: Lang }) {
         </div>
       </footer>
 
-      <div className="fixed inset-x-0 bottom-0 z-20 border-t border-line bg-ink/95 p-3 md:hidden">
-        <OrderLink lang={lang} className="block rounded-lg bg-gain px-6 py-3.5 text-center text-base font-semibold text-ink">{t.buy} · {OFFER_PRICE}</OrderLink>
+      <div className="fixed inset-x-0 bottom-0 z-20 border-t border-line bg-ink px-3 pb-2 pt-3 md:hidden">
+        <OrderButton lang={lang} linkClassName="block rounded-lg bg-gain px-6 py-3 text-center text-base font-semibold text-ink">{t.buy} · {OFFER_PRICE}</OrderButton>
       </div>
     </main>
   );
