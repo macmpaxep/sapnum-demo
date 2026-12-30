@@ -25,7 +25,13 @@ const steps = [
 
 const services = [
   { title: "Год размещения компании на SAPNUM", text: "Страница компании, товары и услуги в каталоге, записи о ваших проектах в ленте." },
-  { title: "Год в академии SAPNUM", text: "Короткие уроки на цифрах: идея, расчёт, типичная ошибка и задание. Сейчас открыты три урока, остальные скоро." },
+  { title: "Год в академии SAPNUM", text: "Академия от основателя международного холдинга: Казахстан, Франция, Африка. Короткие уроки на цифрах: идея, расчёт, типичная ошибка и задание. Сейчас открыты три урока, остальные скоро." },
+];
+
+const starters = [
+  { title: "Первая услуга в каталоге", text: "Выберите одно дело, которое вы уже умеете, и разместите его с ценой, телефоном и WhatsApp. Так вы проверите идею на людях." },
+  { title: "Расчёт на одном клиенте", text: "В академии уже открыт урок о том, сколько остаётся с одного клиента. Посчитайте это до того, как тратить деньги." },
+  { title: "Три книги в подарок", text: "Например, «Тетрадь в клетку» о том, как дядя и племянник вели своё дело с 1992 года до наших дней." },
 ];
 
 const books = [
@@ -125,6 +131,23 @@ export default function PromoPage() {
         </div>
       </section>
 
+      <section id="start" className="border-b border-line">
+        <div className={wrap}>
+          <h2 className={h2}>Бизнеса ещё нет? Начните с одной услуги</h2>
+          <p className="mt-4 max-w-2xl text-base leading-relaxed text-paper/75">Увольняться ради этого не нужно. За <span className="whitespace-nowrap">{OFFER_PRICE}</span> у вас будет год, чтобы попробовать.</p>
+          <ol className="mt-10 grid gap-8 md:grid-cols-3">
+            {starters.map((s, i) => (
+              <li key={s.title}>
+                <span className="font-mono text-sm text-gain">{i + 1}</span>
+                <h3 className="mt-2 text-lg font-semibold">{s.title}</h3>
+                <p className={`mt-2 ${muted}`}>{s.text}</p>
+              </li>
+            ))}
+          </ol>
+          <OrderLink className={`${btn} mt-10`}>Купить размещение</OrderLink>
+        </div>
+      </section>
+
       <section className="border-b border-line bg-panel">
         <div className={wrap}>
           <h2 className={h2}>Три книги в подарок</h2>
@@ -178,6 +201,7 @@ export default function PromoPage() {
           <ul className={`mt-8 max-w-2xl list-disc space-y-2 pl-5 ${muted}`}>
             <li>Заявки до 25 мая 2027, результаты 5 июня 2027.</li>
             <li>Участвуют покупатели от 18 лет, которые находятся в Казахстане. Один участник подаёт один проект.</li>
+            <li>Зарегистрированный бизнес не обязателен, но идея должна быть проверена на практике: первые продажи, заявки или отзывы людей.</li>
             <li>Гранты получат авторы 103 лучших проектов по баллам экспертов, не каждый участник.</li>
             <li>Отдельной платы за заявку нет. Размещение, академию и книги вы получаете в любом случае.</li>
             <li>Instagram и Meta не организуют конкурс.</li>
