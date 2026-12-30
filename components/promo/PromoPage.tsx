@@ -325,7 +325,7 @@ export default function PromoPage({ lang }: { lang: Lang }) {
             <a href={t.rulesUrl} target="_blank" rel="noopener" className="mt-6 inline-block text-sm text-gain underline underline-offset-4">{t.rules}</a>
           </div>
           <aside id="aibar" aria-label={t.aibarName}>
-            <Image src="/promo/aibar.jpg" alt={t.aibarName} width={748} height={935} className="w-full rounded-lg" />
+            <Image src="/promo/aibar-portrait.jpg" alt={t.aibarName} width={748} height={935} className="w-full rounded-lg" />
             <h2 className="mt-5 font-display text-xl font-bold leading-tight">{t.aibarName}</h2>
             <p className="mt-2 text-sm font-semibold leading-snug">{t.aibarRole}</p>
             {t.aibarText.map((x) => (
