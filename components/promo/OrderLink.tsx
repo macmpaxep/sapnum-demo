@@ -2,7 +2,7 @@
 
 import WhatsAppIcon from "@/components/WhatsAppIcon";
 import type { Lang } from "@/lib/lang";
-import { ORDER_URL, REVIEW_URL } from "@/lib/offer";
+import { ADVICE_URL, ORDER_URL, REVIEW_URL } from "@/lib/offer";
 import { offerValue, track } from "@/lib/pixel";
 
 // Открывает WhatsApp: это и начало оформления, и обращение.
@@ -18,6 +18,16 @@ export default function OrderLink({ lang, review, className, children }: { lang:
         track("Contact");
       }}
     >
+      {children}
+    </a>
+  );
+}
+
+// Бесплатный совет в переписке: это обращение, а не начало покупки, поэтому только Contact.
+export function AdviceLink({ lang, className, children }: { lang: Lang; className: string; children: React.ReactNode }) {
+  return (
+    <a href={ADVICE_URL[lang]} target="_blank" rel="noopener noreferrer" className={className} onClick={() => track("Contact")}>
+      <WhatsAppIcon className="h-5 w-5 shrink-0 fill-current" />
       {children}
     </a>
   );
