@@ -22,8 +22,6 @@ const content = {
     title: "Личный разбор вашего\u00a0бизнеса за\u00a030\u00a0минут",
     lead: "Один на один по телефону или в WhatsApp. Смотрим ваши цифры, что мешает расти и готов ли бизнес к инвестициям.",
     who: "Проводит основатель холдинга Özgerim, который развивает бизнес в Казахстане, Франции и странах Африки.",
-    adviceTitle: "Сначала один совет бесплатно",
-    adviceText: "Напишите в WhatsApp, что хотите решить. Основатель холдинга Özgerim ответит одним советом. Захотите разобрать подробно, запишем на личный разбор.",
     adviceBtn: "Получить совет в WhatsApp",
     includes: "за год на SAPNUM и в академии, разбор входит в цену",
     installment: "Можно в рассрочку Kaspi на\u00a012\u00a0месяцев. Три книги в\u00a0подарок",
@@ -33,7 +31,7 @@ const content = {
     sheetNote: "Продажи есть, а денег почти не остаётся. С такого листа удобно начать разбор.",
     howTitle: "Как проходит разбор",
     how: [
-      { title: "Один совет бесплатно", text: "Вы пишете в WhatsApp, что хотите решить, и получаете один совет. Платить на этом шаге не нужно." },
+      { title: "Один совет бесплатно", text: "Вы оставляете заявку или пишете в WhatsApp, что хотите решить, и получаете один совет. Платить на этом шаге не нужно." },
       { title: "До разбора", text: "Если хотите разобрать всё подробно, покупаете разбор. После оплаты присылаете в WhatsApp, чем занимаетесь, примерные цифры за месяц и вопрос, который не получается решить. Договариваемся о времени." },
       { title: "30 минут разговора", text: "Смотрим, откуда приходят деньги и куда уходят, и разбираем ваш вопрос." },
       { title: "После", text: "Вы понимаете, за что взяться сначала и чего не хватает для разговора с инвестором." },
@@ -65,8 +63,6 @@ const content = {
     title: "Бизнесіңізді 30\u00a0минутта жеке\u00a0талдау",
     lead: "Телефон немесе WhatsApp арқылы екеуара сөйлесеміз. Сандарыңызды, өсуге не кедергі екенін және бизнестің инвестицияға қаншалықты дайын екенін қараймыз.",
     who: "Талдауды Қазақстанда, Францияда және Африка елдерінде бизнес дамытып келе жатқан Özgerim холдингінің негізін қалаушы жүргізеді.",
-    adviceTitle: "Алдымен бір кеңес тегін",
-    adviceText: "Нені шешкіңіз келетінін WhatsApp-қа жазыңыз. Özgerim холдингінің негізін қалаушы бір кеңес береді. Толығырақ талдағыңыз келсе, жеке талдауға жазамыз.",
     adviceBtn: "WhatsApp-та кеңес алу",
     includes: "SAPNUM мен академияда бір жыл, талдау бағаға кіреді",
     installment: "Kaspi арқылы 12\u00a0айға бөліп төлеуге болады. Сыйға үш\u00a0кітап",
@@ -76,7 +72,7 @@ const content = {
     sheetNote: "Сатылым бар, бірақ ақша қалмайды деуге болады. Талдауды осындай парақтан бастаған ыңғайлы.",
     howTitle: "Талдау қалай өтеді",
     how: [
-      { title: "Бір кеңес тегін", text: "Нені шешкіңіз келетінін WhatsApp-қа жазасыз да, бір кеңес аласыз. Бұл қадамда төлеудің қажеті жоқ." },
+      { title: "Бір кеңес тегін", text: "Өтінім қалдырасыз немесе нені шешкіңіз келетінін WhatsApp-қа жазасыз да, бір кеңес аласыз. Бұл қадамда төлеудің қажеті жоқ." },
       { title: "Талдауға дейін", text: "Бәрін толық талдағыңыз келсе, талдауды сатып аласыз. Төлемнен кейін немен айналысатыныңызды, бір айдағы шамамен алынған сандарды және шеше алмай жүрген сұрағыңызды WhatsApp-қа жібересіз. Уақытын келісеміз." },
       { title: "30 минут әңгіме", text: "Ақша қайдан келіп, қайда кететінін қарап, сұрағыңызды талдаймыз." },
       { title: "Талдаудан кейін", text: "Алдымен неден бастау керегін және инвестормен сөйлесу үшін не жетіспейтінін түсінесіз." },
@@ -136,16 +132,15 @@ export default function ConsultPage({ lang }: { lang: Lang }) {
       </header>
 
       <section className="border-b border-line">
-        <div className="mx-auto grid max-w-content items-center gap-10 px-6 py-7 md:grid-cols-2 md:gap-16 md:py-16">
+        <div className="mx-auto grid max-w-content items-start gap-10 px-6 py-7 md:grid-cols-2 md:gap-16 md:py-16">
           <div>
             <h1 className="font-display text-[1.6rem] font-bold leading-[1.18] tracking-tight md:text-[2.5rem]">{t.title}</h1>
-            <p className="mt-4 max-w-md text-base leading-relaxed text-paper/75 md:text-lg">{t.lead}</p>
-            <p className="mt-4 max-w-md text-base font-semibold leading-snug">{t.who}</p>
-            <div className="mt-6 max-w-md rounded-lg border border-line bg-panel p-5">
-              <h2 className="text-lg font-semibold">{t.adviceTitle}</h2>
-              <p className={`mt-2 ${muted}`}>{t.adviceText}</p>
-              <AdviceLink lang={lang} className={adviceBtn}>{t.adviceBtn}</AdviceLink>
+            {/* Форма на первом экране: реклама с целью «Лиды» ведёт сюда (решение владельца, 31.12.2026). */}
+            <div className="mt-5 max-w-md">
+              <LeadForm review lang={lang} place="hero" />
             </div>
+            <p className="mt-6 max-w-md text-base leading-relaxed text-paper/75 md:text-lg">{t.lead}</p>
+            <p className="mt-4 max-w-md text-base font-semibold leading-snug">{t.who}</p>
             <p className="mt-5 text-4xl font-semibold">{OFFER_PRICE}</p>
             <p className="mt-1.5 text-sm text-paper/75">{t.includes}</p>
             <p className="mt-1 text-sm text-paper/75">{t.installment}</p>
