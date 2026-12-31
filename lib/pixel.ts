@@ -3,6 +3,10 @@ import { OFFER_VALUE } from "./offer";
 // Meta Pixel работает только на /consult и /promo. Личных данных в событиях нет.
 export const META_PIXEL_ID = "1714976077025101";
 
+// Второй счётчик, «SAPNUM 2»: его видит рекламный кабинет, откуда идёт реклама на /consult.
+// Каждое событие уходит в оба счётчика. Счётчик книг (ozgerim.com) сюда не ставить.
+export const META_PIXEL_IDS = [META_PIXEL_ID, "3168702236808227"];
+
 // Ссылка с ?test=1 выключает пиксель в этом браузере, ?test=0 включает обратно:
 // свои проверки не должны попадать в результаты рекламы.
 export const TEST_MODE_SCRIPT = `(function(){if(typeof window.__snTest==="boolean")return window.__snTest;
