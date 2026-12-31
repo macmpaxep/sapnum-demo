@@ -2,6 +2,8 @@ import { OFFER_VALUE } from "./offer";
 
 // Meta Pixel работает только на /consult и /promo. Личных данных в событиях нет.
 export const META_PIXEL_ID = "1714976077025101";
+// Второй пиксель: реклама SAPNUM идёт и от @ozgerim_. fbq("track") отправляет событие в оба.
+export const META_PIXEL_ID_OZGERIM = "1846697113191453";
 
 // Ссылка с ?test=1 выключает пиксель в этом браузере, ?test=0 включает обратно:
 // свои проверки не должны попадать в результаты рекламы.
