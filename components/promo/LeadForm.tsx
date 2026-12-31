@@ -2,6 +2,8 @@
 
 import { useEffect, useState } from "react";
 import { AdviceLink } from "@/components/promo/OrderLink";
+import PopupLink from "@/components/promo/PopupLink";
+import PrivacyText from "@/components/PrivacyText";
 import type { Lang } from "@/lib/lang";
 import { track } from "@/lib/pixel";
 
@@ -172,10 +174,14 @@ export default function LeadForm({ lang, review, place }: { lang: Lang; review?:
           </p>
         ) : null}
       </div>
-      <p className="mt-4 text-xs leading-relaxed text-mute">
+      <div className="mt-4 text-xs leading-relaxed text-mute">
         {review ? t.consentReview : t.consent}{" "}
-        <a href="/privacy" target="_blank" className="underline underline-offset-4">{t.privacy}</a>
-      </p>
+        <PopupLink lang={lang} href="/privacy" title={t.privacy} label={t.privacy} className="underline underline-offset-4">
+          <div className="space-y-4 text-base leading-relaxed text-paper/90">
+            <PrivacyText lang={lang} />
+          </div>
+        </PopupLink>
+      </div>
       {place === "hero" ? (
         <AdviceLink lang={lang} className="mt-4 flex items-center justify-center gap-2 text-sm font-semibold text-gain underline underline-offset-4">{t.waShort}</AdviceLink>
       ) : null}
